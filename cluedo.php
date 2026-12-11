@@ -39,7 +39,6 @@ if (!isset($_SESSION['joueur'])) {
     echo "</html>\n";
     exit;
 }
-// No character chosen yet: show the choice page and stop here
 if (!isset($_SESSION['joueur'])) {
 
     echo "<!DOCTYPE html>\n";
@@ -77,14 +76,7 @@ if (!isset($_SESSION['crime_personnage'])) {
     $_SESSION['essais'] = 0;
     $_SESSION['fin'] = "";
 }
-
-// A message to show the player (empty by default)
 $message = "";
-
-
-// =====================================================
-// STEP 5: Moving to another room (link ?deplacer=ID)
-// =====================================================
 if (isset($_POST['deplacer']) && $_SESSION['fin'] == "") {
 
     $nouvelle_piece = $_POST['deplacer'];
@@ -103,16 +95,11 @@ if (isset($_POST['deplacer']) && $_SESSION['fin'] == "") {
         $message = "This room does not exist!";
     }
 }
-// =====================================================
-// STEP 6: The player sends a SUGGESTION (form)
-// =====================================================
 if (isset($_POST['suggerer']) && $_SESSION['fin'] == "") {
 
     $personnage_choisi  = $_POST['personnage'];
     $arme_choisie       = $_POST['arme'];
     $nom_piece_actuelle = $_SESSION['piece_nom'];
-
-    // We count how many of the 3 elements are correct
     $corrects = 0;
 
     if ($personnage_choisi == $_SESSION['crime_personnage']) {
@@ -124,8 +111,6 @@ if (isset($_POST['suggerer']) && $_SESSION['fin'] == "") {
     if ($nom_piece_actuelle == $_SESSION['crime_piece']) {
         $corrects = $corrects + 1;
     }
-
-    // We add a line to the notebook
     $_SESSION['carnet'][] = [
         'personnage' => $personnage_choisi,
         'arme'       => $arme_choisie,
@@ -182,9 +167,6 @@ if ($_SESSION['fin'] != "") {
     echo "</body>\n</html>\n";
     exit;
 }
-
-
-// Current room
 $piece_actuelle = $pieces[0];
 foreach ($pieces as $piece) {
     if ($piece['nom_piece'] == $_SESSION['piece_nom']) {
